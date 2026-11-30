@@ -26,7 +26,7 @@ const capsuleData = {
     },
     {
       "type": "image",
-      "title": "Plan de la capsule",
+      "title": "Plan de la capsule. ",
       "src": "assets/images/thales-direct-contraposee-et-reciproque-image-4.jpg"
     },
     {
