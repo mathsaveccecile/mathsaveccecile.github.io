@@ -170,11 +170,11 @@ const capsuleData = {
       "correction": "",
       "pairs": [
         [
-          "$\\frac{RF}{RH}$",
+          "$\\frac{RF}{RI}$",
           "coefficient de réduction"
         ],
         [
-          "$\\frac{RH}{RF}$",
+          "$\\frac{RH}{RG}$",
           "coefficient d’agrandissement"
         ],
         [
@@ -589,7 +589,7 @@ const capsuleData = {
       "correct": false,
       "correction": "",
       "pairs": [],
-      "explanation": "Les calculs sont corrects et les deux quotients sont bien égaux. Mais la rédaction est incomplète : avant d’utiliser la réciproque du théorème de Thalès, il faut préciser que les points sont alignés dans le même ordre.\n\nIl fallait écrire :\n\nLes points $A$, $M$, $B$ et les points $A$, $N$, $C$ sont alignés dans le même ordre.\n\nPuis on peut conclure que $(MN)$ et $(BC)$ sont parallèles.",
+      "explanation": "Les calculs sont corrects et les deux quotients sont bien égaux. Mais la rédaction est incomplète : avant d’utiliser la réciproque du théorème de Thalès, il faut préciser que les points sont alignés dans le même ordre.\n\nIl fallait écrire :\n\"Les points $A$, $M$, $B$ et les points $A$, $N$, $C$ sont alignés dans le même ordre.\"\nPuis on peut conclure que $(MN)$ et $(BC)$ sont parallèles.",
       "image": "assets/quiz/thales-direct-contraposee-et-reciproque-quiz-48.png"
     },
     {
