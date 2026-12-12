@@ -255,7 +255,7 @@ const capsuleData = {
       "type": "quiz",
       "quizType": "matching",
       "title": "Associer les paires",
-      "question": "",
+      "question": "Donne les sommets de chaque angle. ",
       "answers": [],
       "correct": 0,
       "correction": "",
