@@ -427,8 +427,8 @@ const capsuleData = {
     {
       "type": "video",
       "title": "Vidéo 9. À quoi sert Thalès dans la vie de tous les jours ? Exemple. ",
-      "src": "https://youtube.com/shorts/bSVdKkoUqo4",
-      "duration": 80
+      "src": "https://youtube.com/shorts/WyeMH4j5rik?feature=share",
+      "duration": 85
     },
     {
       "type": "quiz",
