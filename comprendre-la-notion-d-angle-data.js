@@ -25,7 +25,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Donner du sens. Les angles sont partout. ",
+      "title": "Vidéo 1. Donner du sens. Les angles sont partout. ",
       "src": "https://youtube.com/shorts/RVhctP988y8",
       "duration": 35
     },
@@ -43,7 +43,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Définir une demi-droite. ",
+      "title": "Vidéo 2. Définir une demi-droite. ",
       "src": "https://youtube.com/shorts/aJGSJ90gTag",
       "duration": 49
     },
@@ -107,7 +107,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Définir un angle.",
+      "title": "Vidéo 3. Définir un angle.",
       "src": "https://youtube.com/shorts/JvCEGZb4yak",
       "duration": 34
     },
@@ -171,7 +171,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Corriger le malentendu majeur",
+      "title": "Vidéo 4. Corriger le malentendu majeur",
       "src": "https://youtube.com/shorts/w6DNWJFIaLo",
       "duration": 24
     },
@@ -247,7 +247,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Nommer un angle. ",
+      "title": "Vidéo 5. Nommer un angle. ",
       "src": "https://youtube.com/shorts/keMq5ZNIC2w",
       "duration": 25
     },

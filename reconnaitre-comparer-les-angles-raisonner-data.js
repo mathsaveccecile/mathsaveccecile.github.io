@@ -20,12 +20,12 @@ const capsuleData = {
     },
     {
       "type": "image",
-      "title": "Plan de la capsule. ",
+      "title": "Plan de la capsule.",
       "src": "assets/images/reconnaitre-comparer-les-angles-raisonner-image-3.jpg"
     },
     {
       "type": "video",
-      "title": "Construire l'angle droit: le repère. ",
+      "title": "Vidéo 1. Construire l'angle droit: le repère. ",
       "src": "https://youtube.com/shorts/R1d-jVNioUs",
       "duration": 48
     },
@@ -43,7 +43,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Angles aigus et obtus.",
+      "title": "Vidéo 2. Angles aigus et obtus.",
       "src": "https://youtube.com/shorts/tusMHG_x-IQ",
       "duration": 51
     },
@@ -90,7 +90,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Angles particuliers. ",
+      "title": "Vidéo 3. Angles particuliers. ",
       "src": "https://youtube.com/shorts/vdaKeRuSuZE",
       "duration": 56
     },
@@ -137,7 +137,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Comparer des angles: avec un calque ou un gabarit.",
+      "title": "Vidéo 4. Comparer des angles: avec un calque ou un gabarit.",
       "src": "https://youtube.com/shorts/oLKsaRHG6go",
       "duration": 143
     },
@@ -155,7 +155,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Relation entre les angles: raisonner. ",
+      "title": "Vidéo 5. Relation entre les angles: raisonner. ",
       "src": "https://youtube.com/shorts/9J7dmm9KLrU",
       "duration": 97
     },

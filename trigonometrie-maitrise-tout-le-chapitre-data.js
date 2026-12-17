@@ -25,7 +25,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Noms des côtés en fonction de l'angle. ",
+      "title": "Vidéo 1. Noms des côtés en fonction de l'angle. ",
       "src": "https://youtube.com/shorts/yVmgl0OJdGo",
       "duration": 88
     },
@@ -77,7 +77,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Définitions et moyen mnémotechnique. ",
+      "title": "Vidéo 2. Définitions et moyen mnémotechnique. ",
       "src": "https://youtube.com/shorts/x1m-5SHF-fE",
       "duration": 162
     },
@@ -158,7 +158,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Savoir utiliser sa calculatrice. ",
+      "title": "Vidéo 3. Savoir utiliser sa calculatrice. ",
       "src": "https://youtube.com/shorts/tAjQAWQ8kMs",
       "duration": 116
     },
@@ -222,7 +222,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Savoir faire: calculer une longueur. ",
+      "title": "Vidéo 4. Savoir faire: calculer une longueur. ",
       "src": "https://youtube.com/shorts/9C6KKt08b1c",
       "duration": 110
     },
@@ -262,7 +262,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Savoir faire: calculer un angle. ",
+      "title": "Vidéo 5. Savoir faire: calculer un angle. ",
       "src": "https://youtube.com/shorts/JPcDibossUw",
       "duration": 60
     },

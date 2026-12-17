@@ -510,7 +510,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Vidéo 9: Un nouveau mot: “contraposée”",
+      "title": "Vidéo 10: Un nouveau mot: “contraposée”",
       "src": "https://youtube.com/shorts/D-ufvnTnQJ8?feature=share",
       "duration": 48
     },

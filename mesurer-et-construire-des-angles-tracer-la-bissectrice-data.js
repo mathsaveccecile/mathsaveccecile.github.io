@@ -25,7 +25,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Mesurer un angle quezako?",
+      "title": "Vidéo 1. Mesurer un angle quezako?",
       "src": "https://youtube.com/shorts/cjlvXm0wfgY",
       "duration": 90
     },
@@ -77,7 +77,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Le rapporteur",
+      "title": "Vidéo 2. Le rapporteur",
       "src": "https://youtube.com/shorts/UarFtmG-_CA",
       "duration": 55
     },
@@ -124,7 +124,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Bien placer le centre du rapporteur sur le sommet de l'angle. ",
+      "title": "Vidéo 3. Bien placer le centre du rapporteur sur le sommet de l'angle. ",
       "src": "https://youtube.com/shorts/O68v6nBFv4k",
       "duration": 43
     },
@@ -142,7 +142,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "aligner un zéro du rapporteur avec un des côtés de l'angle. ",
+      "title": "Vidéo 4. Aligner un zéro du rapporteur avec un des côtés de l'angle. ",
       "src": "https://youtube.com/shorts/P7OBWCtnS7Y",
       "duration": 91
     },
@@ -172,7 +172,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Lire la graduation correctement. ",
+      "title": "Vidéo 5. Lire la graduation correctement. ",
       "src": "https://youtube.com/shorts/jpZ3wEoeYEM",
       "duration": 70
     },
@@ -212,7 +212,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Construire un angle de mesure donnée. ",
+      "title": "Vidéo 6. Construire un angle de mesure donnée. ",
       "src": "https://youtube.com/shorts/pMqbNXNts6E",
       "duration": 119
     },
@@ -264,7 +264,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "La bissectrice d'un angle. ",
+      "title": "Vidéo 7. La bissectrice d'un angle. ",
       "src": "https://youtube.com/shorts/oc9NgbvqvR8",
       "duration": 106
     },

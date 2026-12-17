@@ -25,7 +25,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Qu'est ce qu'une droite en géométrie?",
+      "title": "Vidéo 1. Qu'est ce qu'une droite en géométrie?",
       "src": "https://youtube.com/shorts/KbslNxK07o0",
       "duration": 92
     },
@@ -77,7 +77,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Comment deux droites se placent entre elles",
+      "title": "Vidéo 2. Comment deux droites se placent entre elles",
       "src": "https://youtube.com/shorts/kpz8j8voj04",
       "duration": 139
     },
@@ -141,7 +141,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Comprendre la notion de direction avec le quadrillage.",
+      "title": "Vidéo 3. Comprendre la notion de direction avec le quadrillage.",
       "src": "https://youtube.com/shorts/EbPc2449V4I",
       "duration": 63
     },
@@ -164,7 +164,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Vérifier que deux droites sont parallèles. ",
+      "title": "Vidéo 4. Vérifier que deux droites sont parallèles. ",
       "src": "https://youtube.com/shorts/Zwh48K8G3mA",
       "duration": 46
     },
@@ -182,7 +182,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Tracer deux droites perpendiculaires.",
+      "title": "Vidéo 5. Tracer deux droites perpendiculaires.",
       "src": "https://youtube.com/shorts/bIn45wry7-M",
       "duration": 41
     },
@@ -217,7 +217,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Tracer des droites parallèles. ",
+      "title": "Vidéo 6. Tracer des droites parallèles. ",
       "src": "https://youtube.com/shorts/bnSZBgLF8Uo",
       "duration": 68
     },
@@ -240,7 +240,7 @@ const capsuleData = {
     },
     {
       "type": "video",
-      "title": "Réinvestir à la manière de Piet Mondrian.",
+      "title": "Vidéo 7. Réinvestir à la manière de Piet Mondrian.",
       "src": "https://youtube.com/shorts/wlplG_Mm_Uo",
       "duration": 47
     },
