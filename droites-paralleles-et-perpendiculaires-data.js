@@ -11,7 +11,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue",
       "src": "https://youtube.com/shorts/2SASU8lYy50",
-      "duration": 54
+      "duration": 54,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -27,7 +28,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1. Qu'est ce qu'une droite en géométrie?",
       "src": "https://youtube.com/shorts/KbslNxK07o0",
-      "duration": 92
+      "duration": 92,
+      "section": "Comprendre ce qu'est une droite"
     },
     {
       "type": "quiz",
@@ -79,7 +81,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 2. Comment deux droites se placent entre elles",
       "src": "https://youtube.com/shorts/kpz8j8voj04",
-      "duration": 139
+      "duration": 139,
+      "section": "Reconnaître la position de deux droites"
     },
     {
       "type": "quiz",
@@ -143,7 +146,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 3. Comprendre la notion de direction avec le quadrillage.",
       "src": "https://youtube.com/shorts/EbPc2449V4I",
-      "duration": 63
+      "duration": 63,
+      "section": "Comprendre et vérifier le parallélisme"
     },
     {
       "type": "quiz",
@@ -184,7 +188,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5. Tracer deux droites perpendiculaires.",
       "src": "https://youtube.com/shorts/bIn45wry7-M",
-      "duration": 41
+      "duration": 41,
+      "section": "Tracer des droites perpendiculaires"
     },
     {
       "type": "quiz",
@@ -219,7 +224,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 6. Tracer des droites parallèles. ",
       "src": "https://youtube.com/shorts/bnSZBgLF8Uo",
-      "duration": 68
+      "duration": 68,
+      "section": "Tracer des droites parallèles"
     },
     {
       "type": "quiz",
@@ -242,13 +248,15 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 7. Réinvestir à la manière de Piet Mondrian.",
       "src": "https://youtube.com/shorts/wlplG_Mm_Uo",
-      "duration": 47
+      "duration": 47,
+      "section": "À la manière de Piet Mondrian"
     },
     {
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/k0yczLihofQ",
-      "duration": 11
+      "duration": 11,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",

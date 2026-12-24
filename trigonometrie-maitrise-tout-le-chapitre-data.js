@@ -11,7 +11,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue!",
       "src": "https://youtube.com/shorts/XG9PD_yaAX8",
-      "duration": 38
+      "duration": 38,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -27,7 +28,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1. Noms des côtés en fonction de l'angle. ",
       "src": "https://youtube.com/shorts/yVmgl0OJdGo",
-      "duration": 88
+      "duration": 88,
+      "section": "Identifier les côtés du triangle rectangle"
     },
     {
       "type": "quiz",
@@ -79,7 +81,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 2. Définitions et moyen mnémotechnique. ",
       "src": "https://youtube.com/shorts/x1m-5SHF-fE",
-      "duration": 162
+      "duration": 162,
+      "section": "Définir le cosinus, le sinus et la tangente"
     },
     {
       "type": "quiz",
@@ -160,7 +163,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 3. Savoir utiliser sa calculatrice. ",
       "src": "https://youtube.com/shorts/tAjQAWQ8kMs",
-      "duration": 116
+      "duration": 116,
+      "section": "Utiliser la calculatrice"
     },
     {
       "type": "quiz",
@@ -224,7 +228,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 4. Savoir faire: calculer une longueur. ",
       "src": "https://youtube.com/shorts/9C6KKt08b1c",
-      "duration": 110
+      "duration": 110,
+      "section": "Calculer une longueur"
     },
     {
       "type": "quiz",
@@ -264,7 +269,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5. Savoir faire: calculer un angle. ",
       "src": "https://youtube.com/shorts/JPcDibossUw",
-      "duration": 60
+      "duration": 60,
+      "section": "Calculer un angle"
     },
     {
       "type": "quiz",
@@ -298,7 +304,8 @@ const capsuleData = {
     {
       "type": "image",
       "title": "Exercice type brevet. ",
-      "src": "assets/images/trigonometrie-maitrise-tout-le-chapitre-image-23.jpg"
+      "src": "assets/images/trigonometrie-maitrise-tout-le-chapitre-image-23.jpg",
+      "section": "Exercices type brevet"
     },
     {
       "type": "image",
@@ -319,7 +326,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/iFdF6WGvxZc",
-      "duration": 14
+      "duration": 14,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",

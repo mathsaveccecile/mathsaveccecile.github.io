@@ -11,7 +11,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue!",
       "src": "https://youtube.com/shorts/E1sAVHyFin4",
-      "duration": 11
+      "duration": 11,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -27,7 +28,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1. Construire l'angle droit: le repère. ",
       "src": "https://youtube.com/shorts/R1d-jVNioUs",
-      "duration": 48
+      "duration": 48,
+      "section": "L'angle droit : un repère"
     },
     {
       "type": "quiz",
@@ -45,7 +47,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 2. Angles aigus et obtus.",
       "src": "https://youtube.com/shorts/tusMHG_x-IQ",
-      "duration": 51
+      "duration": 51,
+      "section": "Reconnaître les différents types d'angles"
     },
     {
       "type": "quiz",
@@ -139,7 +142,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 4. Comparer des angles: avec un calque ou un gabarit.",
       "src": "https://youtube.com/shorts/oLKsaRHG6go",
-      "duration": 143
+      "duration": 143,
+      "section": "Comparer des angles"
     },
     {
       "type": "quiz",
@@ -157,7 +161,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5. Relation entre les angles: raisonner. ",
       "src": "https://youtube.com/shorts/9J7dmm9KLrU",
-      "duration": 97
+      "duration": 97,
+      "section": "Raisonner sur les angles"
     },
     {
       "type": "quiz",
@@ -199,7 +204,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo! ",
       "src": "https://youtube.com/shorts/y627tOWYuFw",
-      "duration": 11
+      "duration": 11,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",

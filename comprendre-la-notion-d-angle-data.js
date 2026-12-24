@@ -11,7 +11,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue.",
       "src": "https://www.youtube.com/watch?v=fNdGV_d3jV0",
-      "duration": 9
+      "duration": 9,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -27,7 +28,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1. Donner du sens. Les angles sont partout. ",
       "src": "https://youtube.com/shorts/RVhctP988y8",
-      "duration": 35
+      "duration": 35,
+      "section": "Découvrir les angles autour de nous"
     },
     {
       "type": "quiz",
@@ -45,7 +47,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 2. Définir une demi-droite. ",
       "src": "https://youtube.com/shorts/aJGSJ90gTag",
-      "duration": 49
+      "duration": 49,
+      "section": "Définir une demi-droite"
     },
     {
       "type": "quiz",
@@ -109,7 +112,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 3. Définir un angle.",
       "src": "https://youtube.com/shorts/JvCEGZb4yak",
-      "duration": 34
+      "duration": 34,
+      "section": "Définir un angle"
     },
     {
       "type": "quiz",
@@ -173,7 +177,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 4. Corriger le malentendu majeur",
       "src": "https://youtube.com/shorts/w6DNWJFIaLo",
-      "duration": 24
+      "duration": 24,
+      "section": "Comprendre l'ouverture d'un angle"
     },
     {
       "type": "quiz",
@@ -249,7 +254,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5. Nommer un angle. ",
       "src": "https://youtube.com/shorts/keMq5ZNIC2w",
-      "duration": 25
+      "duration": 25,
+      "section": "Nommer un angle"
     },
     {
       "type": "quiz",
@@ -361,7 +367,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/y627tOWYuFw",
-      "duration": 11
+      "duration": 11,
+      "section": "Bilan et fiche de cours"
     },
     {
       "type": "pdf",

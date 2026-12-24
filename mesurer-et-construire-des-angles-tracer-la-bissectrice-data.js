@@ -11,7 +11,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue!",
       "src": "https://youtube.com/shorts/Yg1TwfgfyGY",
-      "duration": 20
+      "duration": 20,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -27,7 +28,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1. Mesurer un angle quezako?",
       "src": "https://youtube.com/shorts/cjlvXm0wfgY",
-      "duration": 90
+      "duration": 90,
+      "section": "Comprendre la mesure d'un angle"
     },
     {
       "type": "quiz",
@@ -79,7 +81,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 2. Le rapporteur",
       "src": "https://youtube.com/shorts/UarFtmG-_CA",
-      "duration": 55
+      "duration": 55,
+      "section": "Découvrir le rapporteur"
     },
     {
       "type": "quiz",
@@ -126,7 +129,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 3. Bien placer le centre du rapporteur sur le sommet de l'angle. ",
       "src": "https://youtube.com/shorts/O68v6nBFv4k",
-      "duration": 43
+      "duration": 43,
+      "section": "Mesurer un angle avec le rapporteur"
     },
     {
       "type": "quiz",
@@ -214,7 +218,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 6. Construire un angle de mesure donnée. ",
       "src": "https://youtube.com/shorts/pMqbNXNts6E",
-      "duration": 119
+      "duration": 119,
+      "section": "Construire un angle de mesure donnée"
     },
     {
       "type": "quiz",
@@ -266,7 +271,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 7. La bissectrice d'un angle. ",
       "src": "https://youtube.com/shorts/oc9NgbvqvR8",
-      "duration": 106
+      "duration": 106,
+      "section": "La bissectrice d'un angle"
     },
     {
       "type": "quiz",
@@ -325,7 +331,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo! ",
       "src": "https://youtube.com/shorts/XZK4JKuSTAM",
-      "duration": 8
+      "duration": 8,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",

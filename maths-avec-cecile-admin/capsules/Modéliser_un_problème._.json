@@ -12,7 +12,8 @@
       "type": "video",
       "title": "Bienvenue",
       "src": "https://youtube.com/shorts/JSFhimqGnsk",
-      "duration": 42
+      "duration": 42,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -28,7 +29,8 @@
       "type": "video",
       "title": "Vidéo 1: Programme de calcul et équation.",
       "src": "https://youtube.com/shorts/NCqG9HLbEyQ",
-      "duration": 10
+      "duration": 10,
+      "section": "Comprendre le lien entre calcul et équation"
     },
     {
       "type": "quiz",
@@ -48,7 +50,8 @@
       "type": "video",
       "title": "Vidéo 2: Etape 1. choisir l'inconnue.",
       "src": "https://youtube.com/shorts/rEgAOgkOT4A",
-      "duration": 20
+      "duration": 20,
+      "section": "Méthode de mise en équation"
     },
     {
       "type": "video",
@@ -116,7 +119,8 @@
       "type": "video",
       "title": "Vidéo 5: Problème de nombres consécutifs",
       "src": "https://youtube.com/shorts/gRm_JNgcGNQ",
-      "duration": 23
+      "duration": 23,
+      "section": "Problème de nombres consécutifs"
     },
     {
       "type": "video",
@@ -166,7 +170,8 @@
       "type": "video",
       "title": "Vidéo 7: Un problème d'âges",
       "src": "https://youtube.com/shorts/7gE8Je1WW6U",
-      "duration": 24
+      "duration": 24,
+      "section": "Problème d'âges"
     },
     {
       "type": "image",
@@ -234,7 +239,8 @@
       "type": "video",
       "title": "Vidéo 8: Résoudre un problème complexe",
       "src": "https://youtube.com/shorts/LHdi6y-OIWA",
-      "duration": 24
+      "duration": 24,
+      "section": "Résoudre un problème complexe"
     },
     {
       "type": "video",
@@ -284,7 +290,8 @@
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/PfEWOR_Kqg4",
-      "duration": 15
+      "duration": 15,
+      "section": "Bilan et fiche de cours"
     },
     {
       "type": "pdf",
