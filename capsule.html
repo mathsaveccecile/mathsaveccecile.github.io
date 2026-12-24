@@ -898,7 +898,73 @@ function startCapsule(){
     capsuleData.steps = [];
   }
 
-  document.title = capsuleData.title + " - Maths avec Cécile";
+  const seoCapsules = {
+  "thales-direct-contraposee-et-reciproque-data.js": [
+    "Théorème de Thalès : direct, contraposée et réciproque",
+    "Comprendre le théorème de Thalès avec des vidéos, des démonstrations, des quiz et des exercices corrigés type brevet."
+  ],
+  "pythagore-direct-contraposee-et-reciproque-data.js": [
+    "Théorème de Pythagore : direct, contraposée et réciproque",
+    "Comprendre et appliquer le théorème de Pythagore grâce à des expériences, des vidéos, des quiz et des exercices corrigés."
+  ],
+  "trigonometrie-comprendre-et-utiliser-le-cosinus-data.js": [
+    "Comprendre et utiliser le cosinus",
+    "Apprendre à utiliser le cosinus dans le triangle rectangle pour calculer une longueur ou un angle."
+  ],
+  "trigonometrie-maitrise-tout-le-chapitre-data.js": [
+    "Trigonométrie : cosinus, sinus et tangente",
+    "Maîtriser la trigonométrie dans le triangle rectangle avec des vidéos, des quiz et des exercices corrigés type brevet."
+  ],
+  "modeliser-un-probleme-data.js": [
+    "Mettre en équation un problème du premier degré",
+    "Apprendre à choisir une inconnue, traduire un problème en équation, résoudre et vérifier la solution."
+  ],
+  "droites-paralleles-et-perpendiculaires-data.js": [
+    "Droites parallèles et perpendiculaires",
+    "Reconnaître, vérifier et tracer des droites parallèles et perpendiculaires avec des vidéos et des quiz interactifs."
+  ],
+  "comprendre-la-notion-d-angle-data.js": [
+    "Comprendre ce qu'est un angle",
+    "Découvrir la notion d'angle, comprendre sa définition et apprendre à le nommer sans utiliser de mesure."
+  ],
+  "reconnaitre-comparer-les-angles-raisonner-data.js": [
+    "Reconnaître et comparer les angles",
+    "Reconnaître les angles droits, aigus et obtus, comparer des angles et apprendre à raisonner."
+  ],
+  "mesurer-et-construire-des-angles-tracer-la-bissectrice-data.js": [
+    "Mesurer et construire des angles avec un rapporteur",
+    "Apprendre à utiliser le rapporteur, mesurer et construire des angles et tracer une bissectrice."
+  ]
+};
+
+const seo = seoCapsules[dataFile];
+
+const seoTitle = seo
+  ? seo[0]
+  : capsuleData.title.trim().replace(/\.$/, "");
+
+const seoLevels = capsuleData.levels.join(" et ");
+
+const seoDescription = seo
+  ? seo[1]
+  : `${seoTitle} : capsule de mathématiques pour comprendre et réviser à son rythme.`;
+
+document.title = seoTitle
+  + (seoLevels ? " (" + seoLevels + ")" : "")
+  + " | Maths avec Cécile";
+
+let metaDescription = document.head.querySelector(
+  'meta[name="description"]'
+);
+
+if (!metaDescription) {
+  metaDescription = document.createElement("meta");
+  metaDescription.name = "description";
+  document.head.appendChild(metaDescription);
+}
+
+metaDescription.content = seoDescription
+  + (seoLevels ? " Niveau : " + seoLevels + "." : "");
   if(typeof gtag === "function"){
   gtag("event", "page_view", {
   page_title: capsuleData.title,
