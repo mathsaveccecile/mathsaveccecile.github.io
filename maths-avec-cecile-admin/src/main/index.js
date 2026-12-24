@@ -153,16 +153,15 @@ function generateSitemap(capsules) {
     }
   ]
 
-  const capsulePages = Array.from(
+    const capsulePages = Array.from(
     new Set(
       (Array.isArray(capsules) ? capsules : [])
         .map((capsule) =>
-          capsule && typeof capsule.page === 'string'
-            ? capsule.page.trim()
+          capsule && typeof capsule.dataFile === 'string'
+            ? capsule.dataFile.trim()
             : ''
         )
         .filter(Boolean)
-        .filter((page) => page !== 'index.html')
     )
   )
     .sort((a, b) =>
@@ -170,8 +169,8 @@ function generateSitemap(capsules) {
         sensitivity: 'base'
       })
     )
-    .map((page) => ({
-      url: `${SITE_URL}/${page}`,
+    .map((dataFile) => ({
+      url: `${SITE_URL}/capsule.html?data=${encodeURIComponent(dataFile)}`,
       changefreq: 'monthly',
       priority: '0.9'
     }))
