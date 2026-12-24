@@ -12,7 +12,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue!",
       "src": "https://youtube.com/shorts/32KUvlKp31Q",
-      "duration": 34
+      "duration": 34,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -28,7 +29,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1: Observer avant de calculer. ",
       "src": "https://youtube.com/shorts/dJeWbhFQPGQ",
-      "duration": 18
+      "duration": 18,
+      "section": "Observer et comprendre"
     },
     {
       "type": "video",
@@ -57,13 +59,15 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 3: Démonstration visuelle. ",
       "src": "https://youtube.com/shorts/xkt9xsxBie8",
-      "duration": 90
+      "duration": 90,
+      "section": "Démontrer le théorème"
     },
     {
       "type": "video",
       "title": "Vidéo 4: L'énoncé du théorème de Pythagore. ",
       "src": "https://youtube.com/shorts/HsV5m_JREpo",
-      "duration": 69
+      "duration": 69,
+      "section": "Énoncer le théorème"
     },
     {
       "type": "video",
@@ -133,7 +137,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5: Carrés parfaits et racine carrée",
       "src": "https://youtube.com/shorts/KDR5ZkMGdIg",
-      "duration": 117
+      "duration": 117,
+      "section": "Outils pour calculer : racine carrée"
     },
     {
       "type": "quiz",
@@ -180,7 +185,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 6: Trouver la longueur de l'hypoténuse",
       "src": "https://youtube.com/shorts/ams7hnI1Zw4",
-      "duration": 98
+      "duration": 98,
+      "section": "Appliquer le théorème de Pythagore"
     },
     {
       "type": "video",
@@ -220,7 +226,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 9: Un nouveau mot: “contraposée”",
       "src": "https://youtube.com/shorts/D-ufvnTnQJ8",
-      "duration": 48
+      "duration": 48,
+      "section": "La contraposée"
     },
     {
       "type": "quiz",
@@ -276,7 +283,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 11: La réciproque",
       "src": "https://youtube.com/shorts/rDGiMCb2d3w",
-      "duration": 129
+      "duration": 129,
+      "section": "La réciproque"
     },
     {
       "type": "quiz",
@@ -304,7 +312,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/zuZnkWaJu8Y",
-      "duration": 18
+      "duration": 18,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",

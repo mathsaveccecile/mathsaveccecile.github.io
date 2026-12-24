@@ -12,7 +12,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bienvenue!",
       "src": "https://youtube.com/shorts/bdaaWnNfO44",
-      "duration": 27
+      "duration": 27,
+      "section": "Introduction"
     },
     {
       "type": "image",
@@ -28,7 +29,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 1: Pourquoi le trigonométrie existe?",
       "src": "https://youtube.com/shorts/NDfHV-1xsx4",
-      "duration": 29
+      "duration": 29,
+      "section": "Comprendre la trigonométrie"
     },
     {
       "type": "quiz",
@@ -126,7 +128,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 4: Définition du cosinus.",
       "src": "https://youtube.com/shorts/lRfLaHdJ2wI",
-      "duration": 94
+      "duration": 94,
+      "section": "Définir le cosinus"
     },
     {
       "type": "quiz",
@@ -183,7 +186,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 5: Savoir utiliser la calculatrice.",
       "src": "https://youtube.com/shorts/sT1VRTeM3mk",
-      "duration": 116
+      "duration": 116,
+      "section": "Utiliser la calculatrice"
     },
     {
       "type": "quiz",
@@ -230,7 +234,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 6: Calculer un côté adjacent",
       "src": "https://youtube.com/shorts/agwZ2KpqiGI",
-      "duration": 118
+      "duration": 118,
+      "section": "Calculer une longueur"
     },
     {
       "type": "video",
@@ -288,7 +293,8 @@ const capsuleData = {
       "type": "video",
       "title": "Vidéo 8: Calculer un angle.",
       "src": "https://youtube.com/shorts/Tw6u5SODSkE",
-      "duration": 95
+      "duration": 95,
+      "section": "Calculer un angle"
     },
     {
       "type": "quiz",
@@ -310,7 +316,8 @@ const capsuleData = {
     {
       "type": "image",
       "title": "Exercice type brevet.",
-      "src": "assets/images/trigonometrie-comprendre-et-utiliser-le-cosinus-image-26.jpg"
+      "src": "assets/images/trigonometrie-comprendre-et-utiliser-le-cosinus-image-26.jpg",
+      "section": "Exercice type brevet"
     },
     {
       "type": "image",
@@ -321,7 +328,8 @@ const capsuleData = {
       "type": "video",
       "title": "Bravo!",
       "src": "https://youtube.com/shorts/BQCxMOMGT7E",
-      "duration": 16
+      "duration": 16,
+      "section": "Bilan et fiches de cours"
     },
     {
       "type": "pdf",
