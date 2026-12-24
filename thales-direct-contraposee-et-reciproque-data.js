@@ -210,7 +210,7 @@ const capsuleData = {
       "answers": [
         "Parce que leurs côtés sont parallèles.",
         "Parce que leurs bases sont sur une même droite et qu'ils ont le même sommet.",
-        "Parce que leurs côtés sont parallèles.",
+        "Parce qu'ils ont un sommet commun.",
         ""
       ],
       "correct": 1,
@@ -383,7 +383,7 @@ const capsuleData = {
       "type": "quiz",
       "quizType": "matching",
       "title": "Associer les paires",
-      "question": "Associe chaque égalité au calcul par produit en croix qui lui correspond.",
+      "question": "Associe chaque égalité de quotients à l'égalité de produits obtenue par produit en croix.",
       "answers": [],
       "correct": 0,
       "correction": "",
@@ -397,8 +397,8 @@ const capsuleData = {
           "$7{,}2 \\times 8{,}4 = 3 \\times PV$"
         ],
         [
-          "$\\frac{3}{7{,}2}=\\frac{8{,}4}{PV}$",
-          "$3 \\times PV = 7{,}2 \\times 8{,}4$"
+          "$\\frac{3}{7{,}2}=\\frac{6{,}4}{PV}$",
+          "$3 \\times PV = 7{,}2 \\times 6{,}4$"
         ],
         [
           "$\\frac{7{,}2}{PV}=\\frac{8{,}4}{3}$",
@@ -589,14 +589,14 @@ const capsuleData = {
       "question": "Pour déterminer si les droites $(AC)$ et $(BD)$ sont parallèles, quels quotients doit-on comparer ?",
       "answers": [
         "$\\frac{AE}{EB}$ et $\\frac{CE}{ED}$",
-        "$\\frac{AE}{CE}$ et $\\frac{EB}{ED}$",
+        "$\\frac{AE}{CE}$ et $\\frac{BD}{ED}$",
         "$\\frac{AE}{EB}$ et $\\frac{ED}{CE}$",
         "$\\frac{AE}{ED}$ et $\\frac{CE}{EB}$"
       ],
       "correct": 0,
       "correction": "",
       "pairs": [],
-      "explanation": "Les droites (AB) et (CD) sont sécantes en E.\nSur la première droite, les points correspondants sont A – E – B.\nSur la seconde, ils sont C – E – D.\n\nOn doit donc comparer:\n$\\frac{AE}{EB}$ et $\\frac{CE}{ED}$\n\nAvec les valeurs de la figure :\n$\\frac{AE}{EB}=\\frac{20}{5}$\net\n$\\frac{CE}{ED}=\\frac{12}{3}$",
+      "explanation": "Les droites (AB) et (CD) sont sécantes en E.\nSur la première droite, les points correspondants sont A – E – B.\nSur la seconde, ils sont C – E – D.\n\nOn doit donc comparer:\n$\\frac{AE}{EB}$ et $\\frac{CE}{ED}$",
       "image": "assets/quiz/thales-direct-contraposee-et-reciproque-quiz-49.jpg"
     },
     {

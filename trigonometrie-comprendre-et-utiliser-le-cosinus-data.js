@@ -132,7 +132,7 @@ const capsuleData = {
       "type": "quiz",
       "quizType": "qcm",
       "title": "QCM",
-      "question": "Quel calcul doit on effectuer pour déterminer le cosinus de l'angle Dans le triangle BHA rectangle en H le côté adjacent à l'angle $\\widehat{ABC}$ ?",
+      "question": "Quel quotient permet de déterminer le cosinus de l'angle $\\widehat{ABC}$ ?",
       "answers": [
         "$\\frac{BA}{BC}$",
         "$\\frac{CA}{CB}$",

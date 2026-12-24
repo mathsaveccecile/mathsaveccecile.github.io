@@ -104,7 +104,7 @@ const capsuleData = {
       "type": "quiz",
       "quizType": "open",
       "title": "Question ouverte",
-      "question": "DEF est un triangle rectangle en d'hypoténuse [DE]. Il est rectangle en ",
+      "question": "DEF est un triangle rectangle d'hypoténuse [DE]. En quel sommet est-il rectangle ?",
       "answers": [],
       "correct": 0,
       "correction": "F",

@@ -117,7 +117,7 @@ const capsuleData = {
       "question": "Dans le triangle ABC rectangle en A, on note H le pied de la hauteur issue de A. (On dit aussi relative à [BC]). $tan(\\widehat{ABC})=$",
       "answers": [
         "$\\frac{AH}{AB}$",
-        "$\\frac{AH}{BH}$",
+        "$\\frac{BH}{AH}$",
         "$\\frac{AC}{AB}$",
         ""
       ],
