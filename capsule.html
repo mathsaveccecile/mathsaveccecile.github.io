@@ -115,6 +115,77 @@ header{display:none}
 }
 
 .step.active{background:#1e5c49}
+
+/* Parties repliables du panneau latéral */
+.step-section{
+  margin:12px 0;
+  border:1px solid #55476e;
+  border-radius:15px;
+  background:#211a31;
+  overflow:hidden;
+}
+
+.step-section > summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 14px;
+  list-style:none;
+  cursor:pointer;
+  font-weight:900;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+.step-section > summary::-webkit-details-marker{
+  display:none;
+}
+
+.step-section > summary::after{
+  content:"";
+  width:9px;
+  height:9px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);
+  flex-shrink:0;
+  margin-right:4px;
+}
+
+.step-section[open] > summary::after{
+  transform:rotate(45deg);
+}
+
+.step-section > summary:focus-visible{
+  outline:2px solid #ffe45c;
+  outline-offset:-3px;
+  border-radius:14px;
+}
+
+.step-section.section-active{
+  border-color:#4ca88b;
+}
+
+.step-section.section-active > summary{
+  color:#b8f5db;
+  background:#203b35;
+}
+
+.step-section .section-steps{
+  padding:0 9px 5px;
+}
+
+.step-section .step{
+  font-size:inherit;
+  margin:8px 0;
+  padding:12px;
+}
+
+.step-section .step:focus-visible{
+  outline:2px solid #ffe45c;
+  outline-offset:2px;
+}
 .num{color:#ffe45c;font-weight:900;margin-right:12px}
 
 .main{padding:45px}
@@ -965,19 +1036,70 @@ function updateStats(){
 
 function renderSteps(){
   const list = document.getElementById("stepsList");
+
+  const opened = new Map(
+    Array.from(list.querySelectorAll(".step-section")).map(
+      section => [section.dataset.startIndex, section.open]
+    )
+  );
+
   list.innerHTML = "";
 
+  let parent = list;
+  let section = null;
+  let activeSection = null;
+
   capsuleData.steps.forEach((step,index)=>{
+
+    const sectionTitle = typeof step.section === "string"
+      ? step.section.trim()
+      : "";
+
+    if(sectionTitle){
+
+      section = document.createElement("details");
+      section.className = "step-section";
+      section.dataset.startIndex = String(index);
+      section.open = opened.get(String(index)) === true;
+
+      const heading = document.createElement("summary");
+      heading.textContent = sectionTitle;
+      section.appendChild(heading);
+
+      parent = document.createElement("div");
+      parent.className = "section-steps";
+
+      section.appendChild(parent);
+      list.appendChild(section);
+    }
+
     const div = document.createElement("div");
-    div.className = "step" + (index === currentStep ? " active" : "");
+
+    div.className = "step" +
+      (index === currentStep ? " active" : "");
+
+    if(index === currentStep){
+      activeSection = section;
+      div.setAttribute("aria-current", "step");
+    }
+
+    div.setAttribute("role", "button");
+    div.tabIndex = 0;
 
     div.onclick = async () => {
-  currentStep = index;
-  await saveProgress();
-  closeMenu();
-  render();
-  scrollToContentTop();
-};
+      currentStep = index;
+      await saveProgress();
+      closeMenu();
+      render();
+      scrollToContentTop();
+    };
+
+    div.onkeydown = event => {
+      if(event.key === "Enter" || event.key === " "){
+        event.preventDefault();
+        div.click();
+      }
+    };
 
     const titre =
       step.type === "quiz"
@@ -991,12 +1113,19 @@ function renderSteps(){
         : (step.title || "Étape");
 
     div.innerHTML = `
-      <div><span class="num">${index + 1}</span> ${titre}</div>
+      <div>
+        <span class="num">${index + 1}</span> ${titre}
+      </div>
       <div>${icon(step)}</div>
     `;
 
-    list.appendChild(div);
+    parent.appendChild(div);
   });
+
+  if(activeSection){
+    activeSection.classList.add("section-active");
+    activeSection.open = true;
+  }
 }
 
 function renderContent(){

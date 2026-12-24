@@ -8,6 +8,7 @@ let capsule = {
 };
 
 function renderCapsule() {
+  closeSectionForm();
   document.getElementById("capsuleTitle").value = capsule.title || "";
 
   if (!Array.isArray(capsule.levels)) capsule.levels = [];
@@ -24,6 +25,7 @@ function renderCapsule() {
   }
 
   document.getElementById("stepsList").innerHTML = capsule.steps.map((step, index) => {
+    if (step.type === "section") return renderSection(step, index);
     if (step.type === "image") return renderImage(step, index);
     if (step.type === "video") return renderVideo(step, index);
     if (step.type === "pdf") return renderPdf(step, index);
@@ -39,6 +41,201 @@ function buttons(index) {
     <button onclick="deleteStep(${index})">🗑️ Supprimer</button>
   `;
 }
+
+// Les parties sont des repères éditables dans le projet,
+// pas des étapes élèves.
+
+function escapeSectionTitle(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderSection(step, index) {
+  return `
+    <div class="step" style="border:2px solid #8a71dc;background:#392c54;">
+      ${buttons(index)}
+      <h4>📁 Titre de partie</h4>
+      <input value="${escapeSectionTitle(step.title)}"
+        placeholder="Titre de la partie"
+        aria-label="Titre de la partie"
+        oninput="updateStepTitle(${index}, this.value)">
+      <small>Ce titre structure le panneau latéral. Il ne compte pas dans la progression.</small>
+    </div>
+  `;
+}
+
+function closeSectionForm() {
+  const form = document.getElementById("sectionForm");
+  if (form) {
+    form.hidden = true;
+    form.style.display = "none";
+  }
+
+  const button = document.getElementById("addSectionBtn");
+  if (button) button.setAttribute("aria-expanded", "false");
+}
+
+function openSectionForm() {
+  const form = document.getElementById("sectionForm");
+  const select = document.getElementById("sectionPosition");
+  const input = document.getElementById("sectionTitle");
+
+  select.innerHTML = "";
+  let number = 0;
+
+  capsule.steps.forEach((step, index) => {
+    if (step.type === "section") return;
+
+    number++;
+    const option = document.createElement("option");
+
+    option.value = String(index);
+
+    const label = step.title || "Étape";
+
+    const question = step.type === "quiz" && step.question
+      ? " — " + String(step.question).replace(/\s+/g, " ").slice(0, 80)
+      : "";
+
+    option.textContent =
+      "Avant l’étape " + number + " : " + label + question;
+
+    select.appendChild(option);
+  });
+
+  const end = document.createElement("option");
+  end.value = String(capsule.steps.length);
+  end.textContent = "À la fin de la capsule";
+
+  select.appendChild(end);
+
+  select.value = end.value;
+  input.value = "";
+
+  form.hidden = false;
+  form.style.display = "block";
+
+  document.getElementById("addSectionBtn")
+    .setAttribute("aria-expanded", "true");
+
+  input.focus();
+}
+
+function insertSection(title, index) {
+  title = String(title || "").trim();
+
+  if (!title) {
+    alert("Il faut donner un titre à la partie.");
+    return false;
+  }
+
+  if (!Number.isInteger(index) || index < 0 || index > capsule.steps.length) {
+    alert("Cette position n’est plus disponible. Choisis-la à nouveau.");
+    return false;
+  }
+
+  if (
+    capsule.steps[index - 1]?.type === "section" ||
+    capsule.steps[index]?.type === "section"
+  ) {
+    alert("Un titre de partie existe déjà à cet endroit. Tu peux modifier son titre dans le contenu de la capsule.");
+    return false;
+  }
+
+  capsule.steps.splice(index, 0, {
+    type: "section",
+    title
+  });
+
+  renderCapsule();
+  return true;
+}
+
+// Convertir les parties en propriétés des étapes,
+// sans modifier la numérotation ni la progression.
+
+function stepsWithSectionsForExport(steps) {
+  const result = [];
+  let pending = null;
+
+  for (const step of steps) {
+
+    if (step.type === "section") {
+      const title = String(step.title || "").trim();
+
+      if (!title) {
+        throw new Error("Un titre de partie est vide.");
+      }
+
+      if (pending !== null) {
+        throw new Error(
+          "La partie « " + pending + " » ne contient aucune étape."
+        );
+      }
+
+      pending = title;
+      continue;
+    }
+
+    const exported = { ...step };
+
+    if (pending !== null) {
+      exported.section = pending;
+      pending = null;
+    }
+
+    result.push(exported);
+  }
+
+  if (pending !== null) {
+    throw new Error(
+      "La partie « " + pending + " » ne contient aucune étape."
+    );
+  }
+
+  return result;
+}
+
+function normalizeSectionMarkers(steps) {
+  return steps.flatMap(step => {
+    if (
+      step.type === "section" ||
+      typeof step.section !== "string" ||
+      !step.section.trim()
+    ) {
+      return [step];
+    }
+
+    const { section, ...content } = step;
+
+    return [
+      { type: "section", title: section },
+      content
+    ];
+  });
+}
+
+document.getElementById("addSectionBtn")
+  .addEventListener("click", openSectionForm);
+
+document.getElementById("cancelSectionBtn")
+  .addEventListener("click", closeSectionForm);
+
+document.getElementById("sectionForm")
+  .addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    insertSection(
+      document.getElementById("sectionTitle").value,
+      Number(document.getElementById("sectionPosition").value)
+    );
+  });
 
 function renderImage(step, index) {
   return `
@@ -134,7 +331,9 @@ function renderQuiz(step, index) {
           <option value="3" ${step.correct === 3 ? "selected" : ""}>Réponse 4</option>
         </select>
 
-        <textarea class="correctionTextarea" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" placeholder="Correction / explication"
+        <textarea class="correctionTextarea"
+          style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;"
+          placeholder="Correction / explication"
           oninput="updateQuizField(${index}, 'explanation', this.value)">${step.explanation || ""}</textarea>
       </div>
     `;
@@ -150,8 +349,10 @@ function renderQuiz(step, index) {
         <textarea placeholder="Question"
           oninput="updateQuizField(${index}, 'question', this.value)">${step.question || ""}</textarea>
 
-        <textarea class="correctionTextarea" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" placeholder="Réponse attendue / correction"
-  oninput="updateQuizField(${index}, 'correction', this.value)">${step.correction || ""}</textarea>
+        <textarea class="correctionTextarea"
+          style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;"
+          placeholder="Réponse attendue / correction"
+          oninput="updateQuizField(${index}, 'correction', this.value)">${step.correction || ""}</textarea>
       </div>
     `;
   }
@@ -172,8 +373,10 @@ function renderQuiz(step, index) {
           <option value="false" ${step.correct === false ? "selected" : ""}>Faux</option>
         </select>
 
-    <textarea class="correctionTextarea" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" placeholder="Correction / explication"
-  oninput="updateQuizField(${index}, 'explanation', this.value)">${step.explanation || ""}</textarea>
+        <textarea class="correctionTextarea"
+          style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;"
+          placeholder="Correction / explication"
+          oninput="updateQuizField(${index}, 'explanation', this.value)">${step.explanation || ""}</textarea>
       </div>
     `;
   }
@@ -199,8 +402,10 @@ function renderQuiz(step, index) {
           </div>
         `).join("")}
 
-        <textarea class="correctionTextarea" style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;" placeholder="Correction / explication"
-  oninput="updateQuizField(${index}, 'explanation', this.value)">${step.explanation || ""}</textarea>
+        <textarea class="correctionTextarea"
+          style="display:block;width:100%;min-height:220px;height:220px;resize:vertical;box-sizing:border-box;margin:12px 0;font-size:18px;line-height:1.5;"
+          placeholder="Correction / explication"
+          oninput="updateQuizField(${index}, 'explanation', this.value)">${step.explanation || ""}</textarea>
       </div>
     `;
   }
@@ -228,13 +433,19 @@ function removeQuizImage(index) {
 
 function moveStepUp(index) {
   if (index === 0) return;
-  [capsule.steps[index - 1], capsule.steps[index]] = [capsule.steps[index], capsule.steps[index - 1]];
+
+  [capsule.steps[index - 1], capsule.steps[index]] =
+    [capsule.steps[index], capsule.steps[index - 1]];
+
   renderCapsule();
 }
 
 function moveStepDown(index) {
   if (index === capsule.steps.length - 1) return;
-  [capsule.steps[index + 1], capsule.steps[index]] = [capsule.steps[index], capsule.steps[index + 1]];
+
+  [capsule.steps[index + 1], capsule.steps[index]] =
+    [capsule.steps[index], capsule.steps[index + 1]];
+
   renderCapsule();
 }
 
@@ -269,7 +480,8 @@ function updateQuizAnswer(index, answerIndex, value) {
 
 function updatePair(index, pairIndex, side, value) {
   if (!Array.isArray(capsule.steps[index].pairs)) {
-    capsule.steps[index].pairs = [["", ""], ["", ""], ["", ""], ["", ""]];
+    capsule.steps[index].pairs =
+      [["", ""], ["", ""], ["", ""], ["", ""]];
   }
 
   while (capsule.steps[index].pairs.length < 4) {
@@ -293,6 +505,7 @@ document.getElementById("newCapsuleBtn").addEventListener("click", () => {
     thumbnailPath: "",
     steps: []
   };
+
   renderCapsule();
 });
 
@@ -332,11 +545,10 @@ document.getElementById("openCapsuleBtn").addEventListener("click", async () => 
     <div class="step">
       <h4>📂 Capsules enregistrées</h4>
       ${files.map(file => `
-  <button onclick="openSavedCapsule(decodeURIComponent('${encodeURIComponent(file)}'))">
-    📘 ${file.replace(".json", "")}
-  </button>
-`).join("<br><br>")}
-
+        <button onclick="openSavedCapsule(decodeURIComponent('${encodeURIComponent(file)}'))">
+          📘 ${file.replace(".json", "")}
+        </button>
+      `).join("<br><br>")}
     </div>
   `;
 });
@@ -352,16 +564,25 @@ async function openSavedCapsule(filename) {
   capsule.thumbnail = capsule.thumbnail || "";
   capsule.thumbnailName = capsule.thumbnailName || "";
   capsule.thumbnailPath = capsule.thumbnailPath || "";
-  capsule.steps = capsule.steps || [];
+
+  capsule.steps = normalizeSectionMarkers(
+    Array.isArray(capsule.steps) ? capsule.steps : []
+  );
 
   capsule.steps.forEach(step => {
     if (step.type === "quiz" && step.quizType === "qcm") {
-      if (!Array.isArray(step.answers)) step.answers = ["", "", "", ""];
+      if (!Array.isArray(step.answers)) {
+        step.answers = ["", "", "", ""];
+      }
+
       while (step.answers.length < 4) step.answers.push("");
     }
 
     if (step.type === "quiz" && step.quizType === "matching") {
-      if (!Array.isArray(step.pairs)) step.pairs = [["", ""], ["", ""], ["", ""], ["", ""]];
+      if (!Array.isArray(step.pairs)) {
+        step.pairs = [["", ""], ["", ""], ["", ""], ["", ""]];
+      }
+
       while (step.pairs.length < 4) step.pairs.push(["", ""]);
     }
   });
@@ -474,6 +695,7 @@ document.getElementById("addMatchingQuizBtn").addEventListener("click", () => {
 });
 
 const previewBtn = document.getElementById("previewCapsuleBtn");
+
 if (previewBtn) {
   previewBtn.addEventListener("click", () => {
     alert("Prévisualisation à faire après. Pour l’instant, l’éditeur est stable.");
@@ -490,13 +712,24 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
     return;
   }
 
+  let exportSteps;
+
+  try {
+    exportSteps = stepsWithSectionsForExport(capsule.steps);
+  } catch (error) {
+    alert("❌ " + error.message);
+    return;
+  }
+
   const siteData = {
     title: capsule.title,
     levels: capsule.levels || [],
     thumbnail: capsule.thumbnail || "",
     thumbnailName: capsule.thumbnailName || "",
     thumbnailPath: capsule.thumbnailPath || "",
-    steps: capsule.steps.map(step => {
+
+    steps: exportSteps.map(step => {
+
       if (step.type === "image") {
         return {
           type: "image",
@@ -515,17 +748,17 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
       }
 
       if (step.type === "pdf") {
-  return {
-    type: "pdf",
-    title: step.title || step.name || "PDF",
-    src: step.src || "",
-    pages: Number(step.pages || 1),
-    loginRequired: true,
-    preview: step.preview || "",
-    previewName: step.previewName || "",
-    previewPath: step.previewPath || ""
-  };
-}
+        return {
+          type: "pdf",
+          title: step.title || step.name || "PDF",
+          src: step.src || "",
+          pages: Number(step.pages || 1),
+          loginRequired: true,
+          preview: step.preview || "",
+          previewName: step.previewName || "",
+          previewPath: step.previewPath || ""
+        };
+      }
 
       if (step.type === "quiz") {
         return {
@@ -537,7 +770,9 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
           correct: step.correct ?? 0,
           correction: step.correction || "",
           pairs: step.pairs || [],
-          explanation: step.quizType === "open" ? "" : (step.explanation || ""),
+          explanation: step.quizType === "open"
+            ? ""
+            : (step.explanation || ""),
           image: step.image || "",
           imageName: step.imageName || "",
           imagePath: step.imagePath || ""
@@ -549,9 +784,22 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
   };
 
   try {
+
+    // Conserver les titres de parties lors de l'export.
+    siteData.steps.forEach((step, index) => {
+      if (
+        typeof exportSteps[index].section === "string" &&
+        exportSteps[index].section.trim()
+      ) {
+        step.section = exportSteps[index].section.trim();
+      }
+    });
+
     console.log("EXPORT ENVOYÉ :", siteData);
     await window.api.exportSite(siteData);
+
     alert("✅ Capsule exportée directement sur le site !");
+
   } catch (error) {
     console.error(error);
     alert("❌ Erreur export : " + error.message);

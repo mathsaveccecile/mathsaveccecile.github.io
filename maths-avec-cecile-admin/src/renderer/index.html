@@ -13,12 +13,11 @@
       <button id="newCapsuleBtn">📚 Nouvelle capsule</button>
       <button id="openCapsuleBtn">📂 Ouvrir</button>
       <button id="saveProjectBtn" class="menuButton">
-  📁 Enregistrer le projet
-</button>
-    <button id="exportSiteBtn" class="menuButton">
-  🚀 Exporter site
-</button>
-
+        📁 Enregistrer le projet
+      </button>
+      <button id="exportSiteBtn" class="menuButton">
+        🚀 Exporter site
+      </button>
     </aside>
 
     <main class="main">
@@ -28,22 +27,22 @@
         <label>Nom de la capsule</label>
         <input id="capsuleTitle" placeholder="Ex : Pythagore" />
 
-<label>Niveaux</label>
+        <label>Niveaux</label>
 
-<div class="levels-box">
-  <label><input type="checkbox" class="levelCheck" value="6e"> 6e</label><br>
-  <label><input type="checkbox" class="levelCheck" value="5e"> 5e</label><br>
-  <label><input type="checkbox" class="levelCheck" value="4e"> 4e</label><br>
-  <label><input type="checkbox" class="levelCheck" value="3e"> 3e</label>
-</div>
+        <div class="levels-box">
+          <label><input type="checkbox" class="levelCheck" value="6e"> 6e</label><br>
+          <label><input type="checkbox" class="levelCheck" value="5e"> 5e</label><br>
+          <label><input type="checkbox" class="levelCheck" value="4e"> 4e</label><br>
+          <label><input type="checkbox" class="levelCheck" value="3e"> 3e</label>
+        </div>
 
-<br>
-      
-      <div class="step">
-  <h3>🖼️ Vignette de la capsule</h3>
-  <button id="chooseThumbnailBtn">Choisir une vignette</button>
-  <div id="thumbnailPreview"></div>
-</div>
+        <br>
+
+        <div class="step">
+          <h3>🖼️ Vignette de la capsule</h3>
+          <button id="chooseThumbnailBtn">Choisir une vignette</button>
+          <div id="thumbnailPreview"></div>
+        </div>
       </section>
 
       <section class="card">
@@ -53,8 +52,24 @@
         <button id="addPdfBtn">📄 Ajouter un PDF</button>
         <button id="addQuizBtn">❓ Ajouter un QCM</button>
         <button id="addOpenQuizBtn">✍️ Question ouverte</button>
-<button id="addTrueFalseQuizBtn">✅❌ Vrai / Faux</button>
-<button id="addMatchingQuizBtn">🔗 Associer les paires</button>
+        <button id="addTrueFalseQuizBtn">✅❌ Vrai / Faux</button>
+        <button id="addMatchingQuizBtn">🔗 Associer les paires</button>
+        <button id="addSectionBtn" aria-controls="sectionForm" aria-expanded="false">📁 Ajouter une partie</button>
+
+        <form id="sectionForm" class="step" hidden style="display:none;margin-top:16px;">
+          <h4>📁 Nouvelle partie du panneau latéral</h4>
+
+          <label for="sectionTitle">Titre de la partie</label>
+          <input id="sectionTitle" placeholder="Ex : La réciproque" required />
+
+          <label for="sectionPosition">Insérer la partie</label>
+          <select id="sectionPosition"></select>
+
+          <p>Les étapes suivantes appartiendront à cette partie, jusqu’au prochain titre. Un titre ne compte pas comme une étape.</p>
+
+          <button type="submit">Ajouter</button>
+          <button type="button" id="cancelSectionBtn">Annuler</button>
+        </form>
       </section>
 
       <section class="card">
