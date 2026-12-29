@@ -945,9 +945,10 @@ const seoTitle = seo
 
 const seoLevels = capsuleData.levels.join(" et ");
 
-const seoDescription = seo
+const seoDescription = (capsuleData.presentation || "").trim()
+  || (seo
   ? seo[1]
-  : `${seoTitle} : capsule de mathématiques pour comprendre et réviser à son rythme.`;
+  : `${seoTitle} : capsule de mathématiques pour comprendre et réviser à son rythme.`);
 
 document.title = seoTitle
   + (seoLevels ? " (" + seoLevels + ")" : "")
@@ -1889,9 +1890,10 @@ function renderCapsuleIntro(){
       "Apprends à mesurer un angle en degrés avec un rapporteur : placer son centre sur le sommet, aligner le zéro avec un côté et lire la bonne graduation. Découvre ensuite comment construire un angle de mesure donnée et tracer sa bissectrice."
   };
 
-  const introText = Object.hasOwn(introductions, dataFile)
+  const introText = (capsuleData.presentation || "").trim()
+    || (Object.hasOwn(introductions, dataFile)
     ? introductions[dataFile]
-    : document.head.querySelector('meta[name="description"]')?.content;
+    : document.head.querySelector('meta[name="description"]')?.content);
 
   if(!introText) return;
 

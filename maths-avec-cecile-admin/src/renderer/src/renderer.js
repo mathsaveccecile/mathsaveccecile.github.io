@@ -10,7 +10,7 @@ let capsule = {
 function renderCapsule() {
   closeSectionForm();
   document.getElementById("capsuleTitle").value = capsule.title || "";
-
+document.getElementById("capsulePresentation").value = capsule.presentation || "";
   if (!Array.isArray(capsule.levels)) capsule.levels = [];
 
   document.querySelectorAll(".levelCheck").forEach(check => {
@@ -723,6 +723,7 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
 
   const siteData = {
     title: capsule.title,
+    presentation: (capsule.presentation || "").trim(),
     levels: capsule.levels || [],
     thumbnail: capsule.thumbnail || "",
     thumbnailName: capsule.thumbnailName || "",
@@ -809,7 +810,9 @@ document.getElementById("exportSiteBtn").addEventListener("click", async () => {
 document.getElementById("capsuleTitle").addEventListener("input", (e) => {
   capsule.title = e.target.value;
 });
-
+document.getElementById("capsulePresentation").addEventListener("input", (e) => {
+  capsule.presentation = e.target.value;
+});
 document.querySelectorAll(".levelCheck").forEach((check) => {
   check.addEventListener("change", () => {
     capsule.levels = getSelectedLevels();
