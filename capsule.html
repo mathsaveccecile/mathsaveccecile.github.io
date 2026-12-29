@@ -1854,7 +1854,66 @@ function checkMatching(){
     allOk ? (step.explanation || "") : ""
   );
 }
+function renderCapsuleIntro(){
+  const oldIntro = document.getElementById("capsuleIntro");
+  if(oldIntro) oldIntro.remove();
+
+  if(currentStep !== 0 || !capsuleData.steps.length) return;
+
+  const introductions = {
+    "thales-direct-contraposee-et-reciproque-data.js":
+      "Découvre pourquoi des droites parallèles permettent d'obtenir des longueurs proportionnelles. Apprends à calculer une longueur avec le théorème de Thalès, à comparer des quotients, à prouver que deux droites sont parallèles avec la réciproque ou qu'elles ne le sont pas avec la contraposée. Entraîne-toi avec des quiz et des exercices corrigés type brevet.",
+
+    "pythagore-direct-contraposee-et-reciproque-data.js":
+      "Comprends le lien entre les carrés des longueurs des trois côtés d'un triangle rectangle. Apprends à calculer l'hypoténuse ou un côté de l'angle droit, puis à déterminer si un triangle est rectangle grâce à la réciproque et à la contraposée du théorème de Pythagore. Des vidéos, quiz et exercices corrigés t'accompagnent.",
+
+    "trigonometrie-comprendre-et-utiliser-le-cosinus-data.js":
+      "Dans un triangle rectangle, le cosinus d'un angle aigu est le quotient de la longueur du côté adjacent par celle de l'hypoténuse. Apprends à reconnaître ces côtés, à utiliser la calculatrice et à calculer une longueur ou un angle avec des exemples guidés et des quiz.",
+
+    "trigonometrie-maitrise-tout-le-chapitre-data.js":
+      "Apprends à repérer le côté opposé, le côté adjacent et l'hypoténuse dans un triangle rectangle. Découvre comment choisir entre le cosinus, le sinus et la tangente pour calculer une longueur ou un angle. Des quiz et des exercices corrigés type brevet te permettent de t'entraîner.",
+
+    "modeliser-un-probleme-data.js":
+      "Apprends à résoudre un problème à l'aide d'une équation du premier degré : choisir l'inconnue, traduire les informations en équation, résoudre, vérifier et conclure. Entraîne-toi sur des problèmes de nombres consécutifs, d'âges et des situations plus complexes.",
+
+    "droites-paralleles-et-perpendiculaires-data.js":
+      "Découvre comment distinguer les droites parallèles, sécantes et perpendiculaires. Apprends à reconnaître leur direction sur un quadrillage, à vérifier le parallélisme et à tracer des droites parallèles ou perpendiculaires. Des vidéos et des quiz te guident pas à pas.",
+
+    "comprendre-la-notion-d-angle-data.js":
+      "Un angle est formé par deux demi-droites de même origine. Découvre les angles autour de toi, apprends à reconnaître leur sommet et leurs côtés, à comprendre ce qui détermine leur ouverture et à les nommer correctement, sans mesurer.",
+
+    "reconnaitre-comparer-les-angles-raisonner-data.js":
+      "Utilise l'angle droit comme repère pour reconnaître les angles aigus, obtus et particuliers. Apprends à comparer des angles avec un calque ou un gabarit et à raisonner sur leurs relations grâce à des vidéos et des quiz.",
+
+    "mesurer-et-construire-des-angles-tracer-la-bissectrice-data.js":
+      "Apprends à mesurer un angle en degrés avec un rapporteur : placer son centre sur le sommet, aligner le zéro avec un côté et lire la bonne graduation. Découvre ensuite comment construire un angle de mesure donnée et tracer sa bissectrice."
+  };
+
+  const introText = Object.hasOwn(introductions, dataFile)
+    ? introductions[dataFile]
+    : document.head.querySelector('meta[name="description"]')?.content;
+
+  if(!introText) return;
+
+  const stepTitle = document.getElementById("stepTitle");
+  const intro = document.createElement("section");
+  intro.id = "capsuleIntro";
+  intro.style.cssText = "background:#352d49;border:1px solid #55476e;border-radius:20px;padding:18px;margin:0 0 24px;text-align:left;overflow-wrap:anywhere;";
+
+  const heading = document.createElement("h2");
+  heading.textContent = document.title.replace(/ \| Maths avec Cécile$/, "");
+  heading.style.cssText = "margin:0 0 10px;color:#b8f5db;font-size:clamp(19px,2.4vw,27px);line-height:1.25;";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = introText;
+  paragraph.style.cssText = "margin:0;font-size:clamp(15px,1.8vw,18px);line-height:1.55;";
+
+  intro.append(heading, paragraph);
+  stepTitle.before(intro);
+}
+
 function render(){
+  renderCapsuleIntro();
   renderSteps();
   renderContent();
   renderLikeButton();
