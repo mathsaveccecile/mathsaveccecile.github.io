@@ -2,7 +2,15 @@ console.log("CAPSULES.JS CHARGÉ");
 
 const SUPABASE_URL = "https://cxzxbvjtkuzfubnsnfhs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_eVNeYcTQgFYZ_8t2pHyQ4Q_93ZCmoU1";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let supabaseClient = null;
+try {
+  if (typeof supabase !== "undefined") {
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+} catch (error) {
+  console.warn("Statistiques des capsules indisponibles :", error);
+}
 
 function normaliserTexte(texte) {
   return String(texte || "")
@@ -90,17 +98,19 @@ function scoreCapsule(capsule, recherche) {
 }
 
 async function chargerStatsCapsules() {
+  if (!supabaseClient) return {};
+
   const { data: likes, error: likesError } = await supabaseClient
-  .from("likes")
-  .select("capsule");
+    .from("likes")
+    .select("capsule");
 
   const { data: commentaires, error: commentairesError } = await supabaseClient
-  .from("reviews")
-  .select("capsule")
-  .eq("published", true);
+    .from("reviews")
+    .select("capsule")
+    .eq("published", true);
 
-console.log("LIKES :", likes, likesError);
-console.log("COMMENTAIRES :", commentaires, commentairesError);
+  console.log("LIKES :", likes, likesError);
+  console.log("COMMENTAIRES :", commentaires, commentairesError);
 
   const stats = {};
 
@@ -127,21 +137,84 @@ console.log("COMMENTAIRES :", commentaires, commentairesError);
   return stats;
 }
 
-function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
-  const progression = progressions.find(p => p.capsule === capsule.title);
-  const percent = progression ? Number(progression.percent || 0) : 0;
-  const stats = statsCapsules[normaliserTexte(capsule.title)] || {
-  likes: 0,
-  commentaires: 0
+// Texte alternatif des vignettes : accessibilité et référencement.
+
+const titresVignettes = {
+  "thales-direct-contraposee-et-reciproque-data.js":
+    "Théorème de Thalès : direct, contraposée et réciproque",
+
+  "pythagore-direct-contraposee-et-reciproque-data.js":
+    "Théorème de Pythagore : direct, contraposée et réciproque",
+
+  "trigonometrie-comprendre-et-utiliser-le-cosinus-data.js":
+    "Trigonométrie : comprendre et utiliser le cosinus",
+
+  "trigonometrie-maitrise-tout-le-chapitre-data.js":
+    "Trigonométrie : cosinus, sinus et tangente",
+
+  "modeliser-un-probleme-data.js":
+    "Modéliser un problème avec une équation du premier degré",
+
+  "droites-paralleles-et-perpendiculaires-data.js":
+    "Droites parallèles et perpendiculaires",
+
+  "comprendre-la-notion-d-angle-data.js":
+    "Comprendre la notion d'angle",
+
+  "reconnaitre-comparer-les-angles-raisonner-data.js":
+    "Reconnaître et comparer les angles",
+
+  "mesurer-et-construire-des-angles-tracer-la-bissectrice-data.js":
+    "Mesurer et construire des angles, tracer la bissectrice"
 };
+
+function echapperHtmlVignette(texte) {
+  return String(texte ?? "").replace(/[&<>"']/g, caractere => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[caractere]));
+}
+
+function titreVignette(capsule) {
+  const titre = Object.prototype.hasOwnProperty.call(
+    titresVignettes,
+    capsule.dataFile
+  )
+    ? titresVignettes[capsule.dataFile]
+    : String(capsule.title || "Capsule de mathématiques").trim();
+
+  return echapperHtmlVignette(titre);
+}
+
+function creerCarteCapsule(
+  capsule,
+  progressions = [],
+  statsCapsules = {},
+  chargement = false
+) {
+  const progression = progressions.find(
+    p => p.capsule === capsule.title
+  );
+
+  const percent = progression
+    ? Number(progression.percent || 0)
+    : 0;
+
+  const stats = statsCapsules[normaliserTexte(capsule.title)] || {
+    likes: 0,
+    commentaires: 0
+  };
 
   const fillStyle = percent >= 100
     ? "linear-gradient(90deg,#ffd700,#fff8b5,#ffe066,#ffd700)"
     : "linear-gradient(90deg,#ff4fa3,#3058ff)";
 
   return `
-    <div class="card" style="background:none;box-shadow:none;padding:0;max-width:340px;margin:0 auto;">
-      <a href="capsule.html?data=${capsule.dataFile}" style="
+    <div class="card" data-carte-capsule style="background:none;box-shadow:none;padding:0;max-width:340px;margin:0 auto;">
+      <a href="capsule.html?data=${encodeURIComponent(capsule.dataFile)}" style="
         display:block;
         position:relative;
         width:260px;
@@ -149,8 +222,8 @@ function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
         margin:auto;
       ">
         <img
-          src="${capsule.thumbnail}"
-          alt="${capsule.title}"
+          src="${echapperHtmlVignette(capsule.thumbnail)}"
+          alt="${titreVignette(capsule)}"
           style="
             width:260px;
             height:260px;
@@ -182,7 +255,7 @@ function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
             align-items:center;
             gap:6px;
           ">
-            👍 <span>${stats.likes}</span>
+            👍 <span data-capsule-likes>${chargement ? "…" : stats.likes}</span>
           </span>
 
           <span style="
@@ -197,7 +270,7 @@ function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
             align-items:center;
             gap:6px;
           ">
-            💬 <span>${stats.commentaires}</span>
+            💬 <span data-capsule-commentaires>${chargement ? "…" : stats.commentaires}</span>
           </span>
         </div>
 
@@ -211,7 +284,7 @@ function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
           border-radius:999px;
           overflow:hidden;
         ">
-          <div style="
+          <div data-capsule-progression style="
             width:${percent}%;
             height:100%;
             background:${fillStyle};
@@ -224,7 +297,11 @@ function creerCarteCapsule(capsule, progressions = [], statsCapsules = {}) {
 }
 
 async function chargerProgressions() {
-  const { data: sessionData } = await supabaseClient.auth.getSession();
+  if (!supabaseClient) return [];
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
   let progressions = [];
 
   if (sessionData.session) {
@@ -238,20 +315,90 @@ async function chargerProgressions() {
 
   return progressions;
 }
+
 async function chargerCapsules(niveau) {
   const reponse = await fetch("capsules.json?v=" + Date.now());
   const capsules = await reponse.json();
-  const progressions = await chargerProgressions();
-  const statsCapsules = await chargerStatsCapsules();
 
   const liste = document.getElementById("listeCapsules");
-  liste.innerHTML = "";
+  if (!liste) return;
 
-  capsules
-    .filter(c => Array.isArray(c.levels) && c.levels.includes(niveau))
-    .forEach(capsule => {
-      liste.innerHTML += creerCarteCapsule(capsule, progressions, statsCapsules);
+  const capsulesNiveau = capsules.filter(
+    c => Array.isArray(c.levels) && c.levels.includes(niveau)
+  );
+
+  // Affichage immédiat des vignettes et de leurs liens.
+
+  liste.innerHTML = capsulesNiveau
+    .map(capsule => creerCarteCapsule(capsule, [], {}, true))
+    .join("");
+
+  const cartes = Array.from(
+    liste.querySelectorAll("[data-carte-capsule]")
+  );
+
+  if (!supabaseClient) {
+    cartes.forEach(carte => {
+      carte.querySelector("[data-capsule-likes]").textContent = "—";
+      carte.querySelector("[data-capsule-commentaires]").textContent = "—";
     });
+
+    return;
+  }
+
+  // Mise à jour des compteurs sans reconstruire les cartes.
+
+  const majStats = chargerStatsCapsules().then(statsCapsules => {
+    capsulesNiveau.forEach((capsule, i) => {
+      const carte = cartes[i];
+      if (!carte) return;
+
+      const stats = statsCapsules[normaliserTexte(capsule.title)] || {
+        likes: 0,
+        commentaires: 0
+      };
+
+      carte.querySelector("[data-capsule-likes]").textContent =
+        stats.likes;
+
+      carte.querySelector("[data-capsule-commentaires]").textContent =
+        stats.commentaires;
+    });
+  }).catch(error => {
+    console.warn("Compteurs indisponibles :", error);
+
+    cartes.forEach(carte => {
+      carte.querySelector("[data-capsule-likes]").textContent = "—";
+      carte.querySelector("[data-capsule-commentaires]").textContent = "—";
+    });
+  });
+
+  const majProgressions = chargerProgressions().then(progressions => {
+    capsulesNiveau.forEach((capsule, i) => {
+      const carte = cartes[i];
+      if (!carte) return;
+
+      const progression = progressions.find(
+        p => p.capsule === capsule.title
+      );
+
+      const percent = progression
+        ? Math.max(0, Math.min(100, Number(progression.percent) || 0))
+        : 0;
+
+      const barre = carte.querySelector("[data-capsule-progression]");
+
+      barre.style.width = percent + "%";
+
+      barre.style.background = percent >= 100
+        ? "linear-gradient(90deg,#ffd700,#fff8b5,#ffe066,#ffd700)"
+        : "linear-gradient(90deg,#ff4fa3,#3058ff)";
+    });
+  }).catch(error => {
+    console.warn("Progressions indisponibles :", error);
+  });
+
+  await Promise.all([majStats, majProgressions]);
 }
 
 async function activerRechercheCapsules() {
@@ -262,6 +409,7 @@ async function activerRechercheCapsules() {
 
   const reponse = await fetch("capsules.json?v=" + Date.now());
   const capsules = await reponse.json();
+
   const progressions = await chargerProgressions();
   const statsCapsules = await chargerStatsCapsules();
 
@@ -293,10 +441,11 @@ async function activerRechercheCapsules() {
 
     results.innerHTML = resultats.map(item => {
       const capsule = item.capsule;
+
       const stats = statsCapsules[normaliserTexte(capsule.title)] || {
-  likes: 0,
-  commentaires: 0
-};
+        likes: 0,
+        commentaires: 0
+      };
 
       return `
         <a href="capsule.html?data=${capsule.dataFile}" style="
